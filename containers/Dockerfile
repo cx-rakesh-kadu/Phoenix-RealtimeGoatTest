@@ -7,4 +7,6 @@ USER root
 FROM confluentinc/cp-kafkacat:6.1.10
 
 FROM alpine:3.15.11
+FROM nginx:1.27
+FROM alpine:3.15.11
 
