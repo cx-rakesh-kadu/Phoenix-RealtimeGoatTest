@@ -5,6 +5,13 @@ from flask import Flask, request, jsonify, Response
 
 app = Flask(__name__)
 
+
+@app.after_request
+def add_security_headers(response):
+    """Instruct browsers to only use HTTPS for this site (HSTS)."""
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    return response
+
 # Database connection variable
 db_connection = None
 
