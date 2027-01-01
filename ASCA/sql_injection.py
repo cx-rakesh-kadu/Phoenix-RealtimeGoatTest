@@ -8,6 +8,9 @@ app = Flask(__name__)
 # Database connection variable
 db_connection = None
 
+# Upper bound on rows returned by the search endpoint
+MAX_SEARCH_RESULTS = 100
+
 # Vulnerable function - SQL Injection vulnerability
 @app.route('/vulnerable/user')
 def get_user_by_id():
@@ -117,7 +120,9 @@ def search_users():
         # Execute the vulnerable query
         cursor = db_connection.cursor()
         cursor.execute(query)
-        rows = cursor.fetchall()
+        # Bound the number of rows fetched so the loop below cannot be driven
+        # to an unbounded number of iterations
+        rows = cursor.fetchmany(MAX_SEARCH_RESULTS)
 
         # Process results
         result = []
