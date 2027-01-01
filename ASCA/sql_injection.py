@@ -1,5 +1,6 @@
 import sqlite3
 import logging
+import string
 import psycopg2
 from flask import Flask, request, jsonify, Response
 
@@ -7,6 +8,10 @@ app = Flask(__name__)
 
 # Database connection variable
 db_connection = None
+
+# Allowlist for the search term used by the secure search endpoint
+MAX_SEARCH_TERM_LENGTH = 64
+ALLOWED_SEARCH_CHARS = frozenset(string.ascii_letters + string.digits + "_.-")
 
 # Vulnerable function - SQL Injection vulnerability
 @app.route('/vulnerable/user')
@@ -135,6 +140,12 @@ def search_users_secure():
     """Secure search endpoint using parameterized queries"""
     # Get search query from request parameter
     search_term = request.args.get('q', '')
+
+    # Server-side validation: bound the length and allow only expected username
+    # characters so the parameter cannot be tampered with (e.g. to inject LIKE
+    # wildcards or oversized values that alter which records are read).
+    if len(search_term) > MAX_SEARCH_TERM_LENGTH or not set(search_term) <= ALLOWED_SEARCH_CHARS:
+        return Response("Invalid search term", status=400)
 
     # SECURE: Using parameterized query with placeholders
     query = "SELECT id, username, email FROM users WHERE username LIKE ?"
