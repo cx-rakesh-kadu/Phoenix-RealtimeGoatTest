@@ -20,7 +20,9 @@
     "node-ipc":"10.1.1"
   },
   "overrides": {
-    "tar-fs": "^2.1.2"
+    "tar-fs": "^2.1.2",
+    "fast-uri": "3.1.7",
+    "brace-expansion": "1.1.18"
   },
   "husky": {
     "hooks": {
