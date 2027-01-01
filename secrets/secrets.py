@@ -1,6 +1,7 @@
 # secrets.py
 # This file exposes different types of secrets for testing purposes only.
 # Do NOT use real secrets in production code.
+import os
 
 # Hardcoded API key
 API_KEY = "12345-ABCDEYDKDL-SECRET-API-KEY"
@@ -24,7 +25,8 @@ MIIEpAIBAAKCAQEA7v8wF+SECRETKEYEXAMPLE+QIDAQABAoIBAQC0
 # Hardcoded secret in a dictionary
 secrets_dict = {
     "client_id": "my-client-id",
-    "client_secret": "my-client-secret-SECRET"
+    # Loaded from the environment (or a secret manager) instead of source code
+    "client_secret": os.environ.get("CLIENT_SECRET")
 }
 
 def get_api_key():
